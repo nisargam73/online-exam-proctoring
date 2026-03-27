@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+{% block body %}
+ <main>
+ <section class="d-flex align-items-center my-5 mt-lg-3 mb-lg-5">
+            <div class="container">
+                    <div class="col-12 d-flex align-items-center justify-content-center">
+                        <div class="bg-white shadow-soft border rounded border-light p-4 p-lg-5 w-100 fmxw-650">
+                            <div class="text-center text-md-center mb-4 mt-md-0">
+                                <h1 class="mb-0 h3" style="font-weight: 800;color: #6a1b9a;">SIGN IN </h1>
+                            </div>
+              <div class="card-body">
+                            <form action="" method="POST" class="mt-4">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <div class="input-group mb-4">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><span class="fas fa-envelope" style="color:#4a148c"></span></span>
+                                        </div>
+									<input name="email" id="email" class="form-control" placeholder="example@company.com" type="text" required>
+                                    </div>
+                                </div>
+
+                                    <div class="form-group">
+                                        <label for="password">Password</label>
+                                        <div class="input-group mb-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><span class="fas fa-unlock-alt" style="color:#4a148c"></span></span>
+                                            </div>
+									<input name="password" id="pswd" type="password" class="form-control" placeholder="Password" style="-webkit-text-security:disc;" aria-label="Password" required>                                        </div>
+                                </div>
+
+
+                            <button type="button" id="btnlogsubmit" class="btn btn-block btn-primary" style="background: #4a148c; border:#4a148c;">Sign in</button>
+                        </form>
+             
+                      
+              </div>
+  </div>
+  <div>
+  </div>
+</div>
+</section>
+</main>
+<script>
+
+
+$("#btnlogsubmit").click(function(){
+	debugger;
+	var email=document.getElementById('email').value;
+	var pswd=document.getElementById('pswd').value;
+	 if (document.getElementById('email').value =='' || document.getElementById('pswd').value =='')
+    {
+        alert('Please Enter valid credentials');
+    }
+  else if(document.getElementById('email').value =='admin@proctoring.com' && document.getElementById('pswd').value =='admin')
+    {
+        window.location='adminhome';
+    }
+	
+	
+});
+    var btnCapture = document.getElementById("btn-capture");
+    var stream = document.getElementById("stream");
+    var capture = document.getElementById("capture");
+    var snapshot = document.getElementById("snapshot");
+    var cameraStream = null;
+    
+    btnCapture.addEventListener( "click", captureSnapshot );
+
+    function startStreaming() {
+    
+      var mediaSupport = 'mediaDevices' in navigator;
+    
+      if( mediaSupport && null == cameraStream ) {
+    
+        navigator.mediaDevices.getUserMedia( { video: true } )
+        .then( function( mediaStream ) {
+          cameraStream = mediaStream;
+          stream.srcObject = mediaStream;
+          stream.play();
+        })
+        .catch( function( err ) {
+          console.log( "Unable to access camera: " + err );
+        });
+      }
+      else {
+        alert( 'Your browser does not support media devices.' );
+        return;
+      }
+    }
+    
+    function stopStreaming() {
+      if( null != cameraStream ) {
+        var track = cameraStream.getTracks()[ 0 ];
+        track.stop();
+        stream.load();
+        cameraStream = null;
+      }
+    }
+    
+    function captureSnapshot() {
+      if( null != cameraStream ) {
+        var ctx = capture.getContext( '2d' );
+        var img = new Image();
+        ctx.drawImage( stream, 0, 0, capture.width, capture.height );
+        img.src		= capture.toDataURL( "image/png" );
+        img.width	= 430;
+        img.height	= 320;
+        //console.log(capture.toDataURL( "image/png" ));
+        snapshot.innerHTML = '';
+        snapshot.appendChild( img );
+        var d1 = capture.toDataURL("image/png");
+        var res = d1.replace("data:image/png;base64,", "");
+        console.log(res);
+        snapshot.innerHTML = '';
+        snapshot.appendChild( img );
+        $("#image_hidden").val(res)    
+      }
+    }
+    window.onload = function() {
+       startStreaming();
+       captureSnapshot();
+    }
+    </script>
+{% endblock %}

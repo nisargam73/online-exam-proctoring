@@ -1,0 +1,47 @@
+{% extends 'admin_dashboard.html' %}
+{% block body %}
+<div class="row align-items-center d-flex  justify-content-center">
+    <div class="col-12 mb-4">
+        <div class="card border-light shadow-sm components-section align-items-center d-flex  justify-content-center">
+            <div class="card-body align-items-center d-flex justify-content-center">     
+                <div class="row mb-4">
+                    <div class="col-lg-12 col-sm-16">
+                      <h3 class="h3 text-center">Results Page</h3>  
+                    </div>
+                    <div class="container">
+           
+                        <table class="table">
+             
+                            <tr style="background-color:orange;">
+                            
+                            
+            
+            <th>Exam ID</th>
+            <th>E-mail</th>
+            <th>Test ID</th>
+            <th>Marks</th>
+            
+            </tr>
+                             
+                             
+            {% for item in cdata %}
+            <tr>
+            <td>{{item['longtest_qid']}}</td>
+            <td>{{item['email']}}</td>
+            <td>{{item['test_id']}}</td>
+            <td>{{item['marks']}}</td>
+            
+            </tr>
+            {% endfor %}
+                          </table>
+                        <!-- <div class="my-2"></div> -->
+                        <!-- <div class="wrapper flex-grow-1"></div>
+            <footer class="bg-light fw-normal text-secondary text-center shadow">© <script>document.write(new Date().getFullYear());</script> Footer
+            </footer> -->
+                    </div>
+                            </div>
+                </div>
+                            </div>
+        </div>
+    </div>    
+{% endblock %}
